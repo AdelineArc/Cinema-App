@@ -1,0 +1,43 @@
+[GIT_HUONG_DAN.md](https://github.com/user-attachments/files/36175457/GIT_HUONG_DAN.md)
+# Quản lý Git cho nhóm 5 người
+
+## 1. Người quản lý (bạn) làm 1 lần
+1. Tạo repo trên GitHub (private) -> Settings -> Collaborators -> mời 4 bạn.
+2. Trong thư mục project NetBeans:
+   git init
+   git add .
+   git commit -m "Khởi tạo project: entity, dao, service, gui"
+   git branch -M main
+   git remote add origin https://github.com/<ten>/quanlyrap.git
+   git push -u origin main
+3. Đẩy sẵn khung 4 package (entity, dao, service, gui) + DBConnection + file .gitignore để mọi người cùng 1 cấu trúc.
+4. (Khuyên dùng) GitHub -> Settings -> Branches -> bảo vệ nhánh main: yêu cầu Pull Request mới được merge.
+
+## 2. Quy ước nhánh
+- main: bản chạy ổn định, KHÔNG ai push thẳng.
+- feature/<chuc-nang>-<ten>: mỗi người 1 nhánh, ví dụ feature/bapnuoc-an, feature/hoadon-an, feature/phim-binh.
+
+## 3. Quy trình mỗi ngày của thành viên
+   git checkout main
+   git pull                           # lấy code mới nhất
+   git checkout -b feature/phim-binh  # lần đầu tạo nhánh
+   ... code ...
+   git add .
+   git commit -m "Them DAO quan ly phim"
+   git push -u origin feature/phim-binh
+   -> lên GitHub tạo Pull Request vào main -> bạn review -> Merge.
+   Sau khi merge, mọi người: git checkout main && git pull
+
+## 4. Quy tắc tránh conflict
+- Mỗi người chỉ sửa file của mình (entity/dao/service/gui của chức năng mình).
+- File dùng chung (DBConnection, MainFrame/menu chính, SQL tạo bảng) CHỈ bạn sửa, hoặc báo trong nhóm trước khi sửa.
+- Đổi cấu trúc bảng: sửa file .sql trong thư mục sql/ rồi báo cả nhóm chạy lại.
+- Không commit thư mục build/, dist/, nbproject/private/ (đã có trong .gitignore).
+- Commit nhỏ, thường xuyên; message rõ nghĩa.
+
+## 5. Khi bị conflict
+   git checkout main && git pull
+   git checkout feature/ten-nhanh
+   git merge main
+   -> mở file bị báo conflict, giữ phần đúng (xóa <<<<<<<, =======, >>>>>>>), rồi:
+   git add . && git commit && git push
